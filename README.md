@@ -39,3 +39,13 @@ python -m pytest -q
 - `tests/`: PyTest unit tests
 - `docs/`: source documents
 - `Dockerfile`: containerized service
+
+## Run with Docker
+```bash
+docker build -t rag-app .
+docker run --rm -e GEMINI_API_KEY=your-key rag-app "how long does express delivery take"
+```
+The image ingests the documents at build time, so the container is self-contained. The API key is passed at runtime and never stored in the image.
+
+## Known limitations
+- The image is large (about 10 GB) because the default PyTorch install includes GPU libraries. A CPU-only PyTorch build would shrink it a lot.
