@@ -49,3 +49,6 @@ The image ingests the documents at build time, so the container is self-containe
 
 ## Known limitations
 - The image is large (about 10 GB) because the default PyTorch install includes GPU libraries. A CPU-only PyTorch build would shrink it a lot.
+
+## PDF support
+`docs/sample.pdf` (a fictional 6-page product guide) is included to demonstrate PDF ingestion. Example: asking "How do I factory reset the hub?" returns the 12-second reset-button steps with `docs/sample.pdf` as the source.
